@@ -2,12 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches-ignore: [main, merge-train]
   pull_request:
     branches: [main]
   # release.yml calls this via `uses: ./.github/workflows/ci.yml`
   # so releases run the exact same checks as per-PR CI.
   workflow_call: {}
+  workflow_dispatch: {}
 
 # ---------------------------------------------------------------------------
 # Chromatyx is a nanDECK card-game repo: there is no compiler. "Build" means
